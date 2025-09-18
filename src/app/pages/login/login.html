@@ -1,0 +1,36 @@
+<div class="login-container">
+  <div class="login-header">
+    <h1>Welcome Back</h1>
+    <p>Please enter your credentials to login</p>
+  </div>
+  <div role="alert" *ngIf="errorMsg.length">
+    <p *ngFor="let msg of errorMsg">{{msg}}</p>
+  </div>
+  <form>
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input [(ngModel)]="authRequest.email" name="email" type="email" id="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input [(ngModel)]="authRequest.password" name="password" type="password" id="password" placeholder="Enter your password" required>
+    </div>
+
+    <div class="remember-forgot">
+      <div class="remember-me">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember me</label>
+      </div>
+      <div class="forgot-password">
+        <a href="#">Forgot password?</a>
+      </div>
+    </div>
+
+    <button type="submit" class="login-button" (click)="login()">Login</button>
+
+    <div class="signup-link" routerLink="/register">
+      Don't have an account? <a href="#">Sign up</a>
+    </div>
+  </form>
+</div>

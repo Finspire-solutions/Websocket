@@ -1,0 +1,151 @@
+<div class="container">
+  <!-- Connection Status -->
+  <div class="connection-status" [ngClass]="connectionStatus.toLowerCase()">
+    <span>🔗 WebSocket Status: {{ connectionStatus }}</span>
+  </div>
+
+  <h2 class="title">Restaurant Booking Management</h2>
+  
+  <!-- Booking Form -->
+  <div class="booking-form-section">
+    <h3>📝 Create New Booking</h3>
+    <form (ngSubmit)="submitBooking()" #form="ngForm" class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input [(ngModel)]="newBooking.username" name="customerName" placeholder="Customer Name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone No</label>
+          <input [(ngModel)]="newBooking.phoneNo" name="phoneNo" placeholder="Phone No" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input [(ngModel)]="newBooking.email" name="customerEmail" placeholder="Customer Email" required>
+        </div>
+        <div class="form-group">
+          <label>Guest Count</label>
+          <input [(ngModel)]="newBooking.guestNo" name="guestCount" placeholder="Guest Count" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input [(ngModel)]="newBooking.email" name="customerEmail" placeholder="Customer Email" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Table No</label>
+          <input [(ngModel)]="newBooking.tableNo" name="tableNo" type="number" placeholder="Table No" required>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select [(ngModel)]="newBooking.status" name="status">
+            <option value="PENDING">Pending</option>
+            <option value="ACCEPTED">Accepted</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Time</label>
+        <input [(ngModel)]="newBooking.time" name="time" placeholder="Time" type="time" required>
+      </div>
+      <div class="form-group full-width">
+        <label>Date</label>
+        <input [(ngModel)]="newBooking.date" name="date" placeholder="Date" type="date" required>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        📨 Create Booking
+      </button>
+    </form>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- Two Column Layout for Notifications and Bookings -->
+  <div class="dashboard-sections">
+    
+    <!-- Notifications Section -->
+    <div class="section notifications-section">
+      <div class="section-header">
+        <h3>🔔 Live Notifications</h3>
+        <button (click)="clearNotifications()" class="btn-clear">Clear All</button>
+      </div>
+      
+      <div class="notifications-container">
+        <div *ngIf="notifications.length === 0" class="empty-state">
+          <p>📭 No notifications yet</p>
+        </div>
+        
+        <div *ngFor="let notification of notifications; trackBy: trackByNotificationId" 
+             class="notification-card" [ngClass]="notification.type.toLowerCase()">
+          <div class="notification-header">
+            <span class="notification-type">{{ notification.type }}</span>
+            <span class="notification-time">{{ formatTimestamp(notification.timestamp) }}</span>
+          </div>
+          <div class="notification-message">{{ notification.message }}</div>
+          <div class="notification-booking-id" *ngIf="notification.bookingId">
+            Booking ID: #{{ notification.bookingId }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings Section -->
+    <div class="section bookings-section">
+      <div class="section-header">
+        <h3>📋 All Bookings</h3>
+        <div class="booking-stats" *ngIf="pendingBookingsData">
+          <span class="stats-item">Total: {{ pendingBookingsData.totalElements }}</span>
+          <span class="stats-item">Page: {{ pendingBookingsData.number + 1 }}/{{ pendingBookingsData.totalPages }}</span>
+        </div>
+      </div>
+      
+      <div class="bookings-container">
+        <div *ngIf="bookingsResponse.length === 0" class="empty-state">
+          <p>📋 No bookings available</p>
+        </div>
+        
+        <div *ngFor="let booking of bookingsResponse; trackBy: trackByBookingId" 
+             class="booking-card" [ngClass]="getStatusClass(booking.status)">
+          <div class="booking-header">
+            <div class="booking-id">#{{ booking.id }}</div>
+            <div class="booking-status" [ngClass]="getStatusClass(booking.status)">
+              {{ booking.status }}
+            </div>
+          </div>
+          
+          <div class="booking-details">
+            <div class="booking-info">
+              <p><strong>👤 {{ booking.customerName }}</strong></p>
+              <p>📞 {{ booking.customerPhone }}</p>
+              <p>🪑 Table {{ booking.tableId }} | 👥 {{ booking.guestCount }} guests</p>
+              <p *ngIf="booking.specialRequests" class="special-requests">
+                💬 {{ booking.specialRequests }}
+              </p>
+            </div>
+            
+            <div class="booking-actions" *ngIf="booking.status === 'PENDING'">
+              <button (click)="updateStatus(booking.id, 'ACCEPTED')" 
+                      class="btn-accept">
+                ✅ Accept
+              </button>
+              <button (click)="updateStatus(booking.id, 'REJECTED')" 
+                      class="btn-reject">
+                ❌ Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
