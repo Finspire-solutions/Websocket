@@ -123,7 +123,7 @@ export class BookingComponent implements OnInit, OnDestroy {
 
   private resetForm(): void {
     this.newBooking = {
-      username: '',
+    username: '',
     email: '',
     phoneNo: '',
     tableNo: 0,
@@ -134,7 +134,7 @@ export class BookingComponent implements OnInit, OnDestroy {
     };
   }
 
-  updateStatus(id: number, status: 'ACCEPTED' | 'REJECTED') {
+  updateStatus(id: number, status: 'Accepted' | 'Rejected') {
     // Update via HTTP service
     this.bookingHttpService.updateBookingStatus(id, status).subscribe({
       next: (response) => {

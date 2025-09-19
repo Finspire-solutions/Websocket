@@ -1,3 +1,4 @@
+<div class="booking-page">
 <div class="container">
   <!-- Connection Status -->
   <div class="connection-status" [ngClass]="connectionStatus.toLowerCase()">
@@ -31,14 +32,9 @@
           <input [(ngModel)]="newBooking.guestNo" name="guestCount" placeholder="Guest Count" required>
         </div>
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Email</label>
-          <input [(ngModel)]="newBooking.email" name="customerEmail" placeholder="Customer Email" required>
-        </div>
-      </div>
+      
 
-      <div class="form-row">
+      <!-- <div class="form-row">
         <div class="form-group">
           <label>Table No</label>
           <input [(ngModel)]="newBooking.tableNo" name="tableNo" type="number" placeholder="Table No" required>
@@ -51,24 +47,25 @@
             <option value="REJECTED">Rejected</option>
           </select>
         </div>
-      </div>
+      </div> -->
 
-      <div class="form-group full-width">
-        <label>Time</label>
-        <input [(ngModel)]="newBooking.time" name="time" placeholder="Time" type="time" required>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Time</label>
+          <input [(ngModel)]="newBooking.time" name="time" placeholder="Time" type="time" required>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input [(ngModel)]="newBooking.date" name="date" placeholder="Date" type="date" required>
+        </div>
       </div>
-      <div class="form-group full-width">
-        <label>Date</label>
-        <input [(ngModel)]="newBooking.date" name="date" placeholder="Date" type="date" required>
-      </div>
-
       <button type="submit" class="btn-submit">
         📨 Create Booking
       </button>
     </form>
   </div>
-
-  <hr class="section-divider">
+</div>
+<div>
 
   <!-- Two Column Layout for Notifications and Bookings -->
   <div class="dashboard-sections">
@@ -125,20 +122,20 @@
           
           <div class="booking-details">
             <div class="booking-info">
-              <p><strong>👤 {{ booking.customerName }}</strong></p>
-              <p>📞 {{ booking.customerPhone }}</p>
+              <p><strong>👤 {{ booking.username }}</strong></p>
+              <p>📞 {{ booking.phoneNo }}</p>
               <p>🪑 Table {{ booking.tableId }} | 👥 {{ booking.guestCount }} guests</p>
               <p *ngIf="booking.specialRequests" class="special-requests">
                 💬 {{ booking.specialRequests }}
               </p>
             </div>
             
-            <div class="booking-actions" *ngIf="booking.status === 'PENDING'">
-              <button (click)="updateStatus(booking.id, 'ACCEPTED')" 
+            <div class="booking-actions" *ngIf="booking.status === 'Pending'">
+              <button (click)="updateStatus(booking.id, 'Accepted')" 
                       class="btn-accept">
                 ✅ Accept
               </button>
-              <button (click)="updateStatus(booking.id, 'REJECTED')" 
+              <button (click)="updateStatus(booking.id, 'Rejected')" 
                       class="btn-reject">
                 ❌ Reject
               </button>
@@ -148,4 +145,5 @@
       </div>
     </div>
   </div>
+</div>
 </div>

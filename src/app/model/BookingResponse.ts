@@ -1,10 +1,10 @@
 export interface BookingResponse {
     id:number,
-    customerName: string;
-    customerPhone: string;
+    username: string;
+    email: string;
     guestCount: string;
     phoneNo: string;
     specialRequests: string;
     tableId: number;
-    status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'COMPLETED';
+    status: 'Pending' | 'Accepted' | 'Rejected' | 'Completed';
 }

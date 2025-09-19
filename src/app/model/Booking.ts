@@ -6,6 +6,7 @@ export interface Booking {
   date: Date;
   time: number;
   guestNo:number;
+  specialRequests?: string;
   status?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'COMPLETED';
 }
 
